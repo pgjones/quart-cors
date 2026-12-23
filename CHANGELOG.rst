@@ -1,3 +1,9 @@
+0.9.0 2026-12-23
+----------------
+
+* Drop Python 3.9, 3.10, 3.11, 3.12, and support 3.15
+* Use fullmatch not match when matching origin
+
 0.8.0 2024-12-27
 ----------------
 
