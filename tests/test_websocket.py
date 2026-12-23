@@ -29,7 +29,7 @@ async def test_websocket_allowed(websocket_cors_app: Quart) -> None:
         "/", headers={"Origin": "https://quart.com"}
     ) as test_websocket:
         data = await test_websocket.receive()
-    assert data == b"a"  # type: ignore
+    assert data == b"a"
 
 
 async def test_websocket_blocked(websocket_cors_app: Quart) -> None:
@@ -45,4 +45,4 @@ async def test_websocket_exempt(websocket_cors_app: Quart) -> None:
     test_client = websocket_cors_app.test_client()
     async with test_client.websocket("/exempt") as test_websocket:
         data = await test_websocket.receive()
-    assert data == b"a"  # type: ignore
+    assert data == b"a"

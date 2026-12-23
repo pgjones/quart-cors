@@ -15,6 +15,7 @@ from quart import (
     ResponseReturnValue,
     websocket,
 )
+from quart.globals import app_ctx
 from quart.typing import RouteCallable, WebsocketCallable
 from werkzeug.datastructures import HeaderSet
 
@@ -107,7 +108,7 @@ def route_cors(
             method = request.method
 
             if provide_automatic_options and method == "OPTIONS":
-                response = await current_app.make_default_options_response()
+                response = await current_app.make_default_options_response(app_ctx)
             else:
                 response = cast(
                     Response,
@@ -407,7 +408,7 @@ def _sanitise_origin_set(
         value = _get_config_or_default(config_key)
     elif isinstance(value, (Pattern, str)):
         value = [value]
-    return set(value)  # type: ignore
+    return set(value)
 
 
 def _sanitise_header_set(value: str | Iterable[str] | None, config_key: str) -> HeaderSet:
@@ -424,7 +425,7 @@ def _sanitise_max_age(value: timedelta | float | str | None, config_key: str) ->
     elif isinstance(value, timedelta):
         value = value.total_seconds()
     if value is not None:
-        return int(value)  # type: ignore
+        return int(value)
     return None
 
 
