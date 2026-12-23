@@ -445,7 +445,7 @@ def _get_origin_if_valid(
                 return "*"
             else:
                 return origin
-        if isinstance(allowed, Pattern) and allowed.match(origin):
+        if isinstance(allowed, Pattern) and allowed.fullmatch(origin):
             return origin
         elif origin == allowed:
             return origin
